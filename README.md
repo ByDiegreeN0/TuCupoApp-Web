@@ -71,7 +71,11 @@ Los puertos se cambian en `.env` (`WEB_PORT` y `DEV_PORT`). Si cambias `VITE_DAT
 
    Son desarrollo, `npm run preview` y Docker. Conserva lo que ya tengas, separado por comas. En producción pon tu dominio, por ejemplo `https://citas.ejemplo.com`, sin `/` al final.
 
-3. Reinicia los dos.
+3. Reinicia los dos. Con Docker, vuelve a compilar la web: `docker compose up --build -d`.
+
+Usa en `VITE_API_URL` la misma dirección que tenga `PUBLIC_BASE_URL` en el backend, por ejemplo `http://192.168.1.10:8000/v1`. De ahí salen las fotos, y la web publicada bloquea las que vengan por `http` de otra dirección.
+
+Con ese `.env`, `npm run dev` también usa el backend. `npm test` y `npm run e2e` siguen con datos simulados.
 
 Con `api`, el servidor simulado no queda dentro de la app compilada. **Todo lo que empieza por `VITE_` se puede leer en el navegador: nunca pongas ahí claves secretas.**
 
