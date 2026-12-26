@@ -6,6 +6,8 @@
 @layer components {
   /* ------------------------------------------------------------------ Button */
   .button {
+    /* In a column it takes the whole width, like in the app; in a row, only its text. */
+    width: auto;
     height: auto;
     min-height: --spacing(12);
     max-width: 100%;
@@ -46,6 +48,7 @@
   }
 
   .textfield .label {
+    color: var(--foreground);
     font-size: var(--text-base);
   }
 
@@ -142,6 +145,10 @@
   }
 
   /* --------------------------------------------------------------- Accordion */
+  .accordion--surface {
+    border: 1px solid var(--border);
+  }
+
   .accordion__trigger {
     min-height: --spacing(16);
     gap: --spacing(4);
@@ -153,6 +160,7 @@
   .accordion__indicator {
     width: 1.125rem;
     height: 1.125rem;
+    color: var(--foreground);
   }
 
   .accordion__body {
@@ -210,8 +218,11 @@
   }
 
   .calendar__cell {
-    aspect-ratio: auto;
-    min-height: 2.875rem;
+    /* A circle as wide as its column, up to the size it has on a phone. */
+    margin-inline: auto;
+    width: min(100%, 2.875rem);
+    height: auto;
+    aspect-ratio: 1;
     border-radius: 9999px;
     font-size: var(--text-base);
 

@@ -10,7 +10,7 @@ import {
 import { texts } from '@/shared/texts/es';
 import { AppCard } from '@/shared/ui/AppCard';
 import { AppText } from '@/shared/ui/AppText';
-import { DataList, DataRow } from '@/shared/ui/DataRow';
+import { DataRow } from '@/shared/ui/DataRow';
 import { FadeInView } from '@/shared/ui/FadeInView';
 import { OptionRow } from '@/shared/ui/OptionRow';
 import { PaginatedList } from '@/shared/ui/PaginatedList';
@@ -96,13 +96,13 @@ function ClientInfo({ client }: { client: ClientDetails }) {
         </div>
       </div>
       <AppCard className="py-2">
-        <DataList>
+        <dl>
           <DataRow label={t.email} value={email} />
           <DataRow label={t.phone} value={phone} />
           <DataRow label={t.birthDate} value={birthDate ? formatDate(birthDate) : t.noData} />
           <DataRow label={t.clientSince} value={formatDate(toDayKey(registeredAt))} />
           <DataRow label={t.notes} value={notes || t.noNotes} />
-        </DataList>
+        </dl>
       </AppCard>
     </FadeInView>
   );

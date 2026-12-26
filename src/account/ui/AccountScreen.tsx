@@ -8,7 +8,7 @@ import { AppButton } from '@/shared/ui/AppButton';
 import { AppCard } from '@/shared/ui/AppCard';
 import { AppDialog } from '@/shared/ui/AppDialog';
 import { AppText } from '@/shared/ui/AppText';
-import { DataList, DataRow } from '@/shared/ui/DataRow';
+import { DataRow } from '@/shared/ui/DataRow';
 import { FadeInView } from '@/shared/ui/FadeInView';
 import { EditIcon, SignOutIcon } from '@/shared/ui/icons';
 import { PersonAvatar } from '@/shared/ui/PersonAvatar';
@@ -59,11 +59,11 @@ function Data({ profile }: { profile: Profile }) {
             {name}
           </AppText>
         </div>
-        <DataList>
+        <dl>
           <DataRow label={t.email} value={email} />
           <DataRow label={t.phone} value={phone} />
           <DataRow label={t.birthDateShort} value={birthDate ? formatDate(birthDate) : t.noData} />
-        </DataList>
+        </dl>
         <Can permission="account.write">
           <AppButton text={t.edit} icon={EditIcon} variant="secondary" to={routes.editAccount} />
         </Can>

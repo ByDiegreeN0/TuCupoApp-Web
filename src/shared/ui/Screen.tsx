@@ -14,18 +14,18 @@ interface Props extends PropsWithChildren {
   detail?: string;
   /** Shows the arrow. Accepts its own action, for example the previous step. */
   back?: boolean | (() => void);
-  /** Lists of cards that become a grid need more than a reading width. */
-  wide?: boolean;
+  /** Short forms need less than a reading width; cards that become a grid, more. */
+  width?: 'narrow' | 'wide';
   action?: ReactNode;
 }
 
-export function Screen({ title, detail, back = false, wide = false, action, children }: Props) {
+export function Screen({ title, detail, back = false, width, action, children }: Props) {
   const goBack = useGoBack();
   const heading = useFocusOnOpen(title);
   return (
     <div
       className="flex min-h-[calc(100dvh-var(--tab-bar))] flex-col bg-background"
-      style={wide ? ({ '--page': 'var(--page-wide)' } as CSSProperties) : undefined}
+      style={width ? ({ '--page': `var(--page-${width})` } as CSSProperties) : undefined}
     >
       <PageTitle title={title} />
       <header className="sticky top-0 z-20 bg-background short:static pt-[env(safe-area-inset-top)]">

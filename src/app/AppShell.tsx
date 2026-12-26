@@ -13,7 +13,7 @@ export function AppShell() {
   return (
     <div
       className={`flex min-h-dvh flex-col md:flex-row ${
-        onTab ? 'max-md:[--tab-bar:calc(4rem+1px+env(safe-area-inset-bottom))]' : ''
+        onTab ? 'max-md:[--tab-bar:calc(3.5rem+1px+env(safe-area-inset-bottom))]' : ''
       }`}
     >
       <a

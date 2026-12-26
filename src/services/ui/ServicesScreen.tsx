@@ -23,11 +23,11 @@ export function ServicesScreen() {
   const query = useServices({ includeInactive: canManage });
 
   return (
-    <Screen title={t.title} wide>
+    <Screen title={t.title} width="wide">
       <div className="page grow pt-3 pb-5">
         <QueryState
           query={query}
-          skeleton={<CardsSkeleton count={3} height="h-80" />}
+          skeleton={<CardsSkeleton height="h-80" columns="lg:grid-cols-2 2xl:grid-cols-3" />}
           isEmpty={(services) => services.length === 0}
           empty={
             <EmptyState

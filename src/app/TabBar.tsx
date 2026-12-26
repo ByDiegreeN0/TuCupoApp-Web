@@ -67,7 +67,7 @@ function TabLink({ path, title, icon, active }: TabLinkProps) {
     <AppLink
       to={path}
       aria-current={active ? 'page' : undefined}
-      className={`group flex h-16 flex-col items-center justify-center gap-1 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset md:h-auto md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-full md:px-4 md:transition-colors md:duration-200 md:focus-visible:ring-offset-2 ${
+      className={`group flex h-14 flex-col items-center justify-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset md:h-auto md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-full md:px-4 md:transition-colors md:duration-200 md:focus-visible:ring-offset-2 ${
         active
           ? 'text-foreground md:bg-accent md:text-accent-foreground'
           : 'text-muted hover:text-foreground md:hover:bg-surface-tertiary'

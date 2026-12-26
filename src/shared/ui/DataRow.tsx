@@ -1,13 +1,8 @@
-import { cn } from '@heroui/react';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { AppText } from './AppText';
 
-/** Groups the rows: screen readers announce each label with its value. */
-export function DataList({ className, ...rest }: ComponentProps<'dl'>) {
-  return <dl {...rest} className={cn('divide-y divide-separator', className)} />;
-}
-
+/** Label and value, inside a `dl`: screen readers announce them together. */
 export function DataRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-6 py-3">

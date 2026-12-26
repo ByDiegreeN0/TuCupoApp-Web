@@ -59,7 +59,7 @@ export function PaginatedList<T>({
       {header}
       <QueryState
         query={query}
-        skeleton={<CardsSkeleton />}
+        skeleton={<CardsSkeleton columns={columns ? 'lg:grid-cols-2' : ''} />}
         isEmpty={({ items }) => items.length === 0}
         empty={empty}
       >

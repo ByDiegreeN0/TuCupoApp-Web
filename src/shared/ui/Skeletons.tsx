@@ -7,9 +7,16 @@ export function Bone({ className = '' }: { className?: string }) {
   );
 }
 
-export function CardsSkeleton({ count = 4, height = 'h-24' }: { count?: number; height?: string }) {
+interface CardsSkeletonProps {
+  count?: number;
+  height?: string;
+  /** The same ones as the list that is about to arrive, for example `lg:grid-cols-2`. */
+  columns?: string;
+}
+
+export function CardsSkeleton({ count = 4, height = 'h-24', columns = '' }: CardsSkeletonProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className={`grid gap-3 ${columns}`}>
       {Array.from({ length: count }, (_, index) => (
         <Bone key={index} className={`w-full ${height}`} />
       ))}

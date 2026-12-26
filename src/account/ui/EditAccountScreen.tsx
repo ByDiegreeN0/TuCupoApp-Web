@@ -6,7 +6,7 @@ import { texts } from '@/shared/texts/es';
 import { AppButton } from '@/shared/ui/AppButton';
 import { AppCard } from '@/shared/ui/AppCard';
 import { AppText } from '@/shared/ui/AppText';
-import { DataList, DataRow } from '@/shared/ui/DataRow';
+import { DataRow } from '@/shared/ui/DataRow';
 import { Form } from '@/shared/ui/Form';
 import { FormTextField } from '@/shared/ui/FormTextField';
 import { ImageField } from '@/shared/ui/ImageField';
@@ -90,9 +90,9 @@ function ProfileForm({ profile }: { profile: Profile }) {
         transform={maskDate}
       />
       <AppCard className="py-2">
-        <DataList>
+        <dl>
           <DataRow label={t.email} value={profile.email} />
-        </DataList>
+        </dl>
         <AppText variant="detail" className="pb-3">
           {t.emailHint}
         </AppText>

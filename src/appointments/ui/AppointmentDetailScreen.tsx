@@ -10,7 +10,7 @@ import { AppCard } from '@/shared/ui/AppCard';
 import { AppLink } from '@/shared/ui/AppLink';
 import { AppText } from '@/shared/ui/AppText';
 import { CARD_LINK } from '@/shared/ui/cardLink';
-import { DataList, DataRow } from '@/shared/ui/DataRow';
+import { DataRow } from '@/shared/ui/DataRow';
 import { FadeInView } from '@/shared/ui/FadeInView';
 import { Icon } from '@/shared/ui/Icon';
 import { EditIcon, ForwardIcon } from '@/shared/ui/icons';
@@ -67,7 +67,7 @@ function ContentBlock({ appointment }: { appointment: AppointmentWithDetails }) 
       </Can>
       <FadeInView index={2}>
         <AppCard className="py-2">
-          <DataList>
+          <dl>
             <DataRow label={t.service} value={service.name} />
             <DataRow label={t.duration} value={formatDuration(duration)} />
             <DataRow label={t.price} value={formatCOP(price)} />
@@ -75,7 +75,7 @@ function ContentBlock({ appointment }: { appointment: AppointmentWithDetails }) 
             {status === 'CANCELED' && (
               <DataRow label={t.reason} value={cancellationReason ?? t.noReason} />
             )}
-          </DataList>
+          </dl>
         </AppCard>
       </FadeInView>
       <FadeInView index={3}>

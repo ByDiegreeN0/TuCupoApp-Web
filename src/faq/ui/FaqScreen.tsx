@@ -19,7 +19,7 @@ export function FaqScreen() {
   const [search, setSearch] = useState('');
   return (
     <Screen title={t.title}>
-      <div className="page pb-2">
+      <div className="page pt-1 pb-2">
         <SearchInput value={search} onChange={setSearch} hint={t.search} />
       </div>
       <div className="page pt-3 pb-10">

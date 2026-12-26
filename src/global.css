@@ -46,6 +46,8 @@
 
 /* A row that scrolls sideways. The padding leaves room for the focus ring, which would be cut off. */
 @utility scroll-row {
+  /* So that the hidden inputs of its options scroll with it instead of widening the page. */
+  position: relative;
   margin-block: --spacing(-1.5);
   padding-block: --spacing(1.5);
   overflow-x: auto;
@@ -58,9 +60,14 @@
  */
 @custom-variant short (@media (max-height: 26rem));
 
+/* States of React Aria's controls: the chosen option, and while it is being pressed. */
+@custom-variant selected (&[data-selected]);
+@custom-variant pressed (&[data-pressed]);
+
 @layer base {
   :root {
-    --page: 44rem;
+    --page: 40rem;
+    --page-narrow: 28rem;
     --page-wide: 72rem;
     /* Height of the bottom tab bar. The navigation sets it when it is there. */
     --tab-bar: 0px;

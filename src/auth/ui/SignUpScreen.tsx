@@ -33,7 +33,7 @@ export function SignUpScreen() {
 
   if (!business) {
     return (
-      <Screen title={texts.business.codeTitle} back>
+      <Screen title={texts.business.codeTitle} back width="narrow">
         <BusinessCodeForm onFound={setBusiness} />
       </Screen>
     );
@@ -54,7 +54,7 @@ export function SignUpScreen() {
   });
 
   return (
-    <Screen title={t.signUpTitle} back={previousStep}>
+    <Screen title={t.signUpTitle} back={previousStep} width="narrow">
       <Form onSubmit={() => void create()}>
         <BusinessHeader business={business} />
         <AppText className="text-muted">{t.signUpDetail}</AppText>

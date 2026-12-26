@@ -24,7 +24,7 @@ export function ClientsScreen() {
     <Screen
       title={t.title}
       detail={debounced === '' && total !== undefined ? t.total(total) : undefined}
-      wide
+      width="wide"
     >
       <div className="page pt-1 pb-2">
         <SearchInput value={search} onChange={setSearch} hint={t.search} />

@@ -31,7 +31,7 @@ export function SignInScreen() {
   });
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background pt-[env(safe-area-inset-top)]">
+    <div className="flex min-h-dvh flex-col bg-background pt-[env(safe-area-inset-top)] [--page:var(--page-narrow)]">
       <PageTitle title={t.signIn} />
       <Form onSubmit={() => void signIn()}>
         <div className="pt-10 pb-4">
