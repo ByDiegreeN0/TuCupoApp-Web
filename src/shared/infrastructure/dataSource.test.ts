@@ -2,6 +2,10 @@ import { chooseSource } from './dataSource';
 
 const options = { mock: () => 'mock', api: () => 'api' };
 
+// The other tests run with the variable set to "mock" (see vite.config.ts).
+beforeEach(() => vi.stubEnv('VITE_DATA_SOURCE', undefined));
+afterEach(() => vi.unstubAllEnvs());
+
 it('uses mock when the variable is not set', () => {
   expect(chooseSource('X', options, undefined)).toBe('mock');
 });

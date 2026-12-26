@@ -69,8 +69,12 @@ export default defineConfig(({ command, mode }) => {
     test: {
       globals: true,
       environment: 'jsdom',
-      // The app must show Bogotá time no matter where the computer is.
-      env: { TZ: 'Asia/Tokyo' },
+      env: {
+        // The app must show Bogotá time no matter where the computer is.
+        TZ: 'Asia/Tokyo',
+        // The tests never reach a real backend, whatever .env says.
+        VITE_DATA_SOURCE: 'mock',
+      },
       testTimeout: 20_000,
       css: false,
       projects: [
