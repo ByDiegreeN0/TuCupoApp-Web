@@ -4,6 +4,7 @@ import { act, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 
 import { useSession } from '@/auth';
+import { authService } from '@/auth/infrastructure/services';
 import { useBusiness } from '@/business';
 import { TEST_ACCOUNTS, mockServer } from '@/mock-server';
 import { queryClient } from '@/shared/infrastructure/queryClient';
@@ -108,6 +109,32 @@ describe('two accounts in the same browser', () => {
     queryClient.setQueryData(['account'], { name: 'Andrés Molina' });
     await useSession.getState().signIn(TEST_ACCOUNTS.spaClient);
     expect(queryClient.getQueryData(['account'])).toBeUndefined();
+  });
+});
+
+describe('another person signs in from another tab', () => {
+  /** What this tab notices when another one signs in. */
+  async function signInElsewhere(who: (typeof TEST_ACCOUNTS)['client']) {
+    const { token } = await authService.signIn(who);
+    await act(async () => {
+      localStorage.setItem('session.token', token);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'session.token' }));
+    });
+  }
+
+  it('this tab shows and edits the account of the new person', async () => {
+    await useSession.getState().signIn(TEST_ACCOUNTS.client);
+    await openRoute('/account');
+    expect(await screen.findByText(TEST_ACCOUNTS.client.email)).toBeInTheDocument();
+
+    await signInElsewhere(TEST_ACCOUNTS.spaClient);
+    expect(await screen.findByText(TEST_ACCOUNTS.spaClient.email)).toBeInTheDocument();
+    expect(screen.queryByText(TEST_ACCOUNTS.client.email)).not.toBeInTheDocument();
+
+    await press(account.edit);
+    expect(await screen.findByLabelText(account.name)).toHaveValue(
+      useSession.getState().user?.name,
+    );
   });
 });
 

@@ -63,7 +63,11 @@ const fromResponse = ({ user, roles, permissions }: PermissionsResponse) => ({
 
 export function createSession({ auth, permissions, tokens, business, clearData }: Dependencies) {
   return create<Session>()((set, get) => {
+    /** Counts the times a session was opened or closed: an answer for an earlier one is ignored. */
+    let turn = 0;
+
     async function forget() {
+      turn += 1;
       credentials.set(null);
       set({ status: 'anonymous', ...NO_SESSION });
       clearData();
@@ -77,6 +81,7 @@ export function createSession({ auth, permissions, tokens, business, clearData }
     }
 
     async function enter({ token, ...response }: AuthResponse) {
+      turn += 1;
       await tokens.save(token);
       credentials.set(token);
       // Something the previous person left half done may have finished after signing out.
@@ -89,7 +94,11 @@ export function createSession({ auth, permissions, tokens, business, clearData }
       ...NO_SESSION,
 
       restore: async () => {
+        const thisTurn = (turn += 1);
+        // Another tab may have changed the person: nothing of the previous one can stay here.
+        credentials.set(null);
         set({ status: 'loading', ...NO_SESSION });
+        clearData();
         await business.restore();
         const token = await tokens.read().catch(() => null);
         if (!token) {
@@ -98,8 +107,13 @@ export function createSession({ auth, permissions, tokens, business, clearData }
         }
         credentials.set(token);
         try {
-          activate(await permissions.get());
+          const response = await permissions.get();
+          if (thisTurn !== turn) return;
+          // Something of the previous person may have finished in the meantime.
+          clearData();
+          activate(response);
         } catch (error) {
+          if (thisTurn !== turn) return;
           const code = errorCodeOf(error);
           if (code === 'UNAUTHENTICATED') await forget();
           else set({ status: 'error', error: code });

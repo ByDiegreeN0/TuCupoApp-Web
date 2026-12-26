@@ -23,6 +23,11 @@ function prepare({ saved = null as string | null, permissions = async () => acce
   let token = saved;
   const clearData = vi.fn();
   const business = { restore: vi.fn(async () => {}), remember: vi.fn() };
+  const tokens = {
+    read: async () => token,
+    save: async (value: string) => void (token = value),
+    clear: async () => void (token = null),
+  };
   const session = createSession({
     auth: {
       signIn: async () => ({ ...access, token: 'nuevo' }),
@@ -32,15 +37,11 @@ function prepare({ saved = null as string | null, permissions = async () => acce
       },
     },
     permissions: { get: permissions },
-    tokens: {
-      read: async () => token,
-      save: async (value) => void (token = value),
-      clear: async () => void (token = null),
-    },
+    tokens,
     business,
     clearData,
   });
-  return { session, clearData, business, savedToken: () => token };
+  return { session, clearData, business, tokens, savedToken: () => token };
 }
 
 beforeEach(() => credentials.set(null));
@@ -149,6 +150,79 @@ describe('the business of the account', () => {
     clearData.mockImplementation(() => expect(session.getState().status).not.toBe('active'));
     await session.getState().signIn({ email: 'a', password: 'b' });
     expect(clearData).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('when another tab changes the session', () => {
+  it('forgets the previous person before opening the session of the next one', async () => {
+    const next: PermissionsResponse = {
+      ...access,
+      user: { ...access.user, id: 'u2', name: 'Luz' },
+    };
+    let answer = access;
+    const { session, clearData } = prepare({ saved: 'viejo', permissions: async () => answer });
+    await session.getState().restore();
+    clearData.mockClear();
+    clearData.mockImplementation(() => expect(session.getState().user).toBeNull());
+
+    answer = next;
+    await session.getState().restore();
+    expect(clearData).toHaveBeenCalled();
+    expect(session.getState().user?.name).toBe('Luz');
+  });
+
+  it('signed out there, nothing of the person stays here', async () => {
+    let saved: string | null = 'viejo';
+    const { session, clearData, tokens } = prepare({ saved });
+    tokens.read = async () => saved;
+    await session.getState().restore();
+    clearData.mockClear();
+
+    saved = null;
+    await session.getState().restore();
+    expect(session.getState()).toMatchObject({ status: 'anonymous', user: null });
+    expect(credentials.token()).toBeNull();
+    expect(clearData).toHaveBeenCalled();
+  });
+
+  it('ignores the answer for the previous person if it arrives after the next one', async () => {
+    const next: PermissionsResponse = {
+      ...access,
+      user: { ...access.user, id: 'u2', name: 'Luz' },
+    };
+    let respond: (response: PermissionsResponse) => void = () => {};
+    const answers = [
+      () => new Promise<PermissionsResponse>((resolve) => (respond = resolve)),
+      async () => next,
+    ];
+    const { session } = prepare({ saved: 'viejo', permissions: () => answers.shift()!() });
+    const first = session.getState().restore();
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    await session.getState().restore();
+
+    respond(access);
+    await first;
+    expect(session.getState().user?.name).toBe('Luz');
+  });
+
+  it('a late refusal of the previous session does not close the next one', async () => {
+    let refuse: (error: Error) => void = () => {};
+    const answers = [
+      () => new Promise<PermissionsResponse>((_, reject) => (refuse = reject)),
+      async () => access,
+    ];
+    const { session, savedToken } = prepare({
+      saved: 'viejo',
+      permissions: () => answers.shift()!(),
+    });
+    const first = session.getState().restore();
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    await session.getState().restore();
+
+    refuse(new AppError('UNAUTHENTICATED'));
+    await first;
+    expect(session.getState().status).toBe('active');
+    expect(savedToken()).toBe('viejo');
   });
 });
 

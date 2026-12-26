@@ -33,6 +33,7 @@ El token se guarda en `localStorage`.
 - La app publicada solo ejecuta sus propios archivos y solo envía datos a nuestro backend (política de seguridad en `vite.config.ts`).
 - Nunca se inserta texto como HTML. El lint lo prohíbe.
 - Cerrar sesión borra el token y cierra las demás pestañas.
+- Si otra persona entra desde otra pestaña, las demás borran de la memoria los datos de la anterior antes de abrir la sesión nueva.
 
 **Lo más seguro a futuro** es que el backend use una cookie `HttpOnly`, que el código de la página no puede leer. Requiere cambiar el backend.
 
