@@ -43,6 +43,15 @@ function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const usesBackend = env.VITE_DATA_SOURCE === 'api';
+  if (command === 'build') {
+    // It fails here and not in the browser of whoever opens the published app.
+    if (!usesBackend && env.VITE_DATA_SOURCE !== 'mock') {
+      throw new Error('Set VITE_DATA_SOURCE to "mock" or "api" to build the app. See .env.example');
+    }
+    if (usesBackend && !env.VITE_API_URL) {
+      throw new Error('Set VITE_API_URL with the address of the backend. See .env.example');
+    }
+  }
 
   return {
     plugins: [react(), tailwindcss(), contentSecurityPolicy(usesBackend ? env.VITE_API_URL : '')],

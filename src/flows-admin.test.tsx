@@ -44,7 +44,7 @@ describe('dashboard', () => {
     // Last month always has completed appointments, whatever the day and time of the test.
     await press(dashboard.periods.MONTH);
     await press(dashboard.previous);
-    await press(new RegExp(`, ${appointments.statuses.COMPLETED}$`));
+    await press(new RegExp(`${appointments.statuses.COMPLETED}$`));
     await screen.findByText(appointments.detail.title);
     expect(path()).toMatch(/^\/appointments\//);
   });
@@ -53,7 +53,7 @@ describe('dashboard', () => {
 describe('clients', () => {
   it('searches, opens the detail and filters the history without being able to edit anything', async () => {
     const { path } = await openRoute('/clients');
-    await screen.findAllByLabelText(/^Andrés Molina/);
+    await findControl(/^Andrés Molina/);
     await write(clients.search, 'nadie se llama así');
     expect(await screen.findByText(clients.noResults)).toBeInTheDocument();
 
@@ -65,9 +65,9 @@ describe('clients', () => {
 
     await press(appointments.filters.PENDING);
     await waitFor(() =>
-      expect(queryControls(new RegExp(`, ${appointments.statuses.COMPLETED}$`))).toHaveLength(0),
+      expect(queryControls(new RegExp(`${appointments.statuses.COMPLETED}$`))).toHaveLength(0),
     );
-    expect(queryControls(new RegExp(`, ${appointments.statuses.PENDING}$`)).length).toBeGreaterThan(
+    expect(queryControls(new RegExp(`${appointments.statuses.PENDING}$`)).length).toBeGreaterThan(
       0,
     );
   });
@@ -181,7 +181,7 @@ it('if the network fails on clients, it warns and recovers on retry', async () =
 
   mockServer.network.failing = false;
   await press(common.retry);
-  expect(await screen.findAllByLabelText(/^Andrés Molina/)).not.toHaveLength(0);
+  expect(await findControl(/^Andrés Molina/)).toBeInTheDocument();
 });
 
 const failed = () =>

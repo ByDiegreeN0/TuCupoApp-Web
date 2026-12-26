@@ -11,11 +11,7 @@ import type { Client } from '../domain/client';
 export function ClientCard({ client }: { client: Client }) {
   const { id, name, phone, email, photo } = client;
   return (
-    <AppLink
-      to={routes.client(id)}
-      aria-label={`${name}, ${phone}, ${email}`}
-      className={CARD_LINK}
-    >
+    <AppLink to={routes.client(id)} className={CARD_LINK}>
       <PersonAvatar name={name} photo={photo} />
       <div className="min-w-0 flex-1">
         <AppText variant="title" className="truncate">

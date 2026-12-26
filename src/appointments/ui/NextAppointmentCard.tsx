@@ -2,7 +2,7 @@ import { routes } from '@/shared/navigation/routes';
 import { texts } from '@/shared/texts/es';
 import { AppLink } from '@/shared/ui/AppLink';
 import { AppText } from '@/shared/ui/AppText';
-import { formatDuration, formatRelativeDay, formatTime, toDayKey } from '@/shared/utils/dates';
+import { formatDuration, formatRelativeDay, toDayKey } from '@/shared/utils/dates';
 
 import type { AppointmentWithDetails } from '../domain/appointment';
 import { BigTime } from './BigTime';
@@ -16,7 +16,6 @@ export function NextAppointmentCard({ appointment }: { appointment: AppointmentW
   return (
     <AppLink
       to={routes.appointment(id)}
-      aria-label={[next, service.name, day, formatTime(start)].join(', ')}
       className="block rounded-4xl bg-accent p-6 transition-opacity duration-200 outline-none hover:opacity-95 focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-90"
     >
       <AppText className="font-medium text-accent-foreground">{next}</AppText>

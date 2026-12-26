@@ -14,7 +14,12 @@ export function WithSession() {
 
 export function WithoutSession() {
   const active = useSession(({ status }) => status === 'active');
-  return active ? <GoToStart /> : <Outlet />;
+  if (active) return <GoToStart />;
+  return (
+    <main>
+      <Outlet />
+    </main>
+  );
 }
 
 /** One of the permissions is enough. It also protects what is opened with a direct link. */

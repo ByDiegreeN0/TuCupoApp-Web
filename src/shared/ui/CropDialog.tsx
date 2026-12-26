@@ -34,7 +34,7 @@ export function CropDialog({ image, aspectRatio, round, onDone, onClose }: Props
   }
 
   return (
-    <AppDialog isOpen onClose={onClose} title={t.cropTitle} detail={t.cropDetail}>
+    <AppDialog isOpen onClose={onClose} title={t.cropTitle} detail={t.cropDetail} asks={false}>
       <div className="relative h-64 overflow-hidden rounded-3xl bg-surface-secondary">
         <Cropper
           image={image}

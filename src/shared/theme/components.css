@@ -65,9 +65,19 @@
   }
 
   .input,
+  .textarea,
+  .search-field__input {
+    font-size: var(--text-sm);
+
+    /* The iPhone zooms the whole page in when a field has smaller text than this. */
+    @supports (-webkit-touch-callout: none) {
+      font-size: var(--text-base);
+    }
+  }
+
+  .input,
   .textarea {
     min-height: --spacing(12);
-    font-size: var(--text-base);
   }
 
   .textarea {
@@ -79,10 +89,6 @@
   .search-field__group {
     height: auto;
     min-height: --spacing(12);
-    font-size: var(--text-base);
-  }
-
-  .search-field__input {
     font-size: var(--text-base);
   }
 
@@ -225,6 +231,7 @@
     aspect-ratio: 1;
     border-radius: 9999px;
     font-size: var(--text-base);
+    font-weight: 500;
 
     /* The library marks the computer's day as today; the business's is marked by DayPicker. */
     &[data-today='true']:not([data-selected='true'], [data-hovered='true']) {

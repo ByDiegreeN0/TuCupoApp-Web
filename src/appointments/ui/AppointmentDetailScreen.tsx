@@ -90,11 +90,7 @@ function ContentBlock({ appointment }: { appointment: AppointmentWithDetails }) 
 
 function ClientLink({ id, name, phone, photo }: AppointmentWithDetails['client']) {
   return (
-    <AppLink
-      to={routes.client(id)}
-      aria-label={`${t.client}: ${name}, ${phone}`}
-      className={CARD_LINK}
-    >
+    <AppLink to={routes.client(id)} className={CARD_LINK}>
       <PersonAvatar name={name} photo={photo} />
       <div className="min-w-0 flex-1">
         <AppText variant="title">{name}</AppText>
@@ -113,7 +109,7 @@ function Actions({ appointmentId }: { appointmentId: string }) {
     <Can permission={['appointments.write', 'appointments.own.cancel']}>
       <ActionBar atEdge>
         <Can permission="appointments.write">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2 pb-2">
             <AppButton
               text={t.edit}
               icon={EditIcon}

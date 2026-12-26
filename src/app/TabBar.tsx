@@ -74,7 +74,7 @@ function TabLink({ path, title, icon, active }: TabLinkProps) {
       }`}
     >
       <span
-        className={`flex h-8 items-center justify-center rounded-full transition-[width,background-color] duration-200 ease-out md:w-auto ${
+        className={`flex h-8 max-w-full items-center justify-center rounded-full transition-[width,background-color] duration-200 ease-out md:w-auto ${
           active ? 'w-14 bg-accent text-accent-foreground' : 'w-8'
         }`}
       >
