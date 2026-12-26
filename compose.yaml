@@ -1,7 +1,7 @@
 # The built app, as it would be published:   docker compose up --build
 # Development with automatic reload:         docker compose --profile dev up --watch dev
 # It works without a .env file. Copy .env.example as .env to change something.
-name: mobileia-web
+name: tucupoapp-web
 
 services:
   web:
