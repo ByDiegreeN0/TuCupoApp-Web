@@ -1,0 +1,31 @@
+# What the image does not need. "docker compose watch" ignores the same files
+node_modules
+dist
+.vite
+.git
+.gitignore
+.gitattributes
+.claude
+.vscode
+.idea
+coverage
+test-results
+playwright-report
+blob-report
+e2e
+docs
+*.md
+*.log
+*.tsbuildinfo
+
+# Secrets never go into the image. What a build needs is passed as an argument
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Docker's own files, so changing them does not rebuild the app
+Dockerfile
+compose*.yaml
+.dockerignore

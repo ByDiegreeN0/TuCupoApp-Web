@@ -1,0 +1,7 @@
+# Always LF: the image is built and run inside Linux containers.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.ico binary

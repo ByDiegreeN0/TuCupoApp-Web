@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Environment and secrets. Only the example is shared
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+
+# Docker: each person's local changes
+compose.override.yaml
+
+# Logs
+*.log
+
+# Editor, assistants and operating system
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
