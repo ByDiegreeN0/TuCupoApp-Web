@@ -11,7 +11,7 @@ Se copió la app móvil como estaba ese día, con el cambio a varios negocios qu
 | Tecnología                  | Vite, React Router, Tailwind CSS 4, TanStack Query, React Hook Form, Zod y Zustand | La propuesta del encargo; casi todo ya lo usa la app                 |
 | Librería                    | HeroUI v3                                                                          | [COMPONENTS.md](COMPONENTS.md)                                       |
 | Varios negocios             | Igual que la app: código al registrarse, y nombre, logo y colores del negocio      | El color principal llega del backend y los demás se calculan         |
-| Antes de conocer el negocio | Paleta neutra y el nombre "Citas"                                                  | Igual que la app                                                     |
+| Antes de conocer el negocio | Paleta neutra y el nombre "TuCupoApp"                                              | La app móvil todavía muestra "Citas"                                 |
 | Direcciones                 | Las mismas rutas de la app                                                         | `/home`, `/book`, `/appointments/:id`…                               |
 | Permisos                    | Cada ruta pide un permiso. Sin él, lleva al inicio                                 | Nunca se mira el nombre del rol. Un permiso desconocido no abre nada |
 | Fechas                      | Siempre en hora de Bogotá                                                          | Probado con el navegador en hora de Tokio                            |

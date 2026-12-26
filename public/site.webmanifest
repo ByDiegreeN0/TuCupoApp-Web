@@ -1,6 +1,6 @@
 {
-  "name": "Citas",
-  "short_name": "Citas",
+  "name": "TuCupoApp",
+  "short_name": "TuCupoApp",
   "lang": "es-CO",
   "start_url": "/",
   "display": "standalone",

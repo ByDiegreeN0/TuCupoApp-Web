@@ -76,7 +76,7 @@ export const texts = {
   },
 
   auth: {
-    appName: 'Citas',
+    appName: 'TuCupoApp',
     appTagline: 'Agenda a la hora que elijas',
     email: 'Correo',
     password: 'Contraseña',

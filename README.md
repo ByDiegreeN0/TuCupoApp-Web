@@ -1,4 +1,4 @@
-# Citas web
+# TuCupoApp web
 
 Versión web de la app móvil de citas para negocios. Tiene las mismas pantallas, reglas, textos y permisos, para dos roles: cliente y administrador.
 
