@@ -1,0 +1,281 @@
+/*
+ * The library's components with the measures of the mobile app (HeroUI Native): taller controls,
+ * larger text and the same rounding at any width. Colors are never set here: they come from the
+ * palette.
+ */
+@layer components {
+  /* ------------------------------------------------------------------ Button */
+  .button {
+    height: auto;
+    min-height: --spacing(12);
+    max-width: 100%;
+    padding: --spacing(2) --spacing(4);
+    font-size: var(--text-base);
+    line-height: 1.375;
+    font-weight: 600;
+    white-space: normal;
+    text-align: center;
+    text-decoration: none;
+
+    & svg:not([data-slot='spinner'] svg, [data-slot='link-icon'] svg) {
+      margin: 0;
+      width: --spacing(5);
+      height: --spacing(5);
+    }
+  }
+
+  .button--lg {
+    min-height: --spacing(14);
+    padding-inline: --spacing(5);
+    gap: --spacing(2.5);
+    border-radius: var(--radius-4xl);
+    font-size: var(--text-lg);
+  }
+
+  .button--secondary {
+    --button-fg: var(--foreground);
+  }
+
+  .button--danger-soft {
+    --button-fg: var(--danger);
+  }
+
+  /* ------------------------------------------------------------------- Field */
+  .textfield {
+    gap: --spacing(1.5);
+  }
+
+  .textfield .label {
+    font-size: var(--text-base);
+  }
+
+  .textfield .description {
+    font-size: var(--text-sm);
+  }
+
+  /* An unfilled error takes no room; HeroUI would leave the gap of its fade. */
+  .textfield .field-error {
+    height: auto;
+    padding-inline: 0;
+    font-size: var(--text-sm);
+    opacity: 1;
+  }
+
+  .input,
+  .textarea {
+    min-height: --spacing(12);
+    font-size: var(--text-base);
+  }
+
+  .textarea {
+    min-height: --spacing(28);
+    padding-block: --spacing(3);
+    resize: vertical;
+  }
+
+  .search-field__group {
+    height: auto;
+    min-height: --spacing(12);
+    font-size: var(--text-base);
+  }
+
+  .search-field__input {
+    font-size: var(--text-base);
+  }
+
+  .search-field__search-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .search-field__clear-button {
+    position: relative;
+    margin-inline-end: --spacing(2.5);
+    width: --spacing(7);
+    height: --spacing(7);
+  }
+
+  /* -------------------------------------------------------------------- Card */
+  .card {
+    gap: 0;
+    padding: --spacing(5);
+  }
+
+  /* ------------------------------------------------------------------ Dialog */
+  .modal__container {
+    padding: --spacing(5);
+  }
+
+  .modal__dialog {
+    gap: --spacing(5);
+    overflow-y: auto;
+  }
+
+  .modal__header {
+    gap: --spacing(1.5);
+  }
+
+  .modal__heading {
+    font-size: var(--text-xl);
+    line-height: 1.4;
+  }
+
+  /* ------------------------------------------------------------------- Toast */
+  .toast-region--top {
+    top: calc(env(safe-area-inset-top) + --spacing(3));
+    width: calc(100vw - 1.5rem);
+
+    @variant sm {
+      width: auto;
+    }
+  }
+
+  .toast {
+    align-items: center;
+    padding: --spacing(4);
+    background-color: var(--overlay);
+  }
+
+  .toast__title {
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+
+  /* --------------------------------------------------------------- Accordion */
+  .accordion__trigger {
+    min-height: --spacing(16);
+    gap: --spacing(4);
+    padding-inline: --spacing(5);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .accordion__indicator {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .accordion__body {
+    font-size: var(--text-base);
+  }
+
+  .accordion__body-inner {
+    padding-inline: --spacing(5);
+  }
+
+  /* ---------------------------------------------------------------- Calendar */
+  .calendar {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  .calendar__header {
+    padding: 0 0 --spacing(3);
+  }
+
+  .calendar__heading {
+    text-align: center;
+    font-family: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+    font-size: var(--text-2xl);
+    line-height: 1.333;
+    font-weight: 600;
+  }
+
+  .calendar__heading::first-letter {
+    text-transform: uppercase;
+  }
+
+  .calendar__nav-button {
+    width: --spacing(12);
+    height: --spacing(12);
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--foreground);
+
+    &[data-hovered='true'],
+    &[data-pressed='true'] {
+      background-color: var(--surface-tertiary);
+      color: var(--foreground);
+    }
+
+    &[data-disabled='true'] {
+      opacity: 0.4;
+    }
+  }
+
+  .calendar__header-cell {
+    padding-block: --spacing(1) --spacing(2);
+    font-size: var(--text-sm);
+  }
+
+  .calendar__cell {
+    aspect-ratio: auto;
+    min-height: 2.875rem;
+    border-radius: 9999px;
+    font-size: var(--text-base);
+
+    /* The library marks the computer's day as today; the business's is marked by DayPicker. */
+    &[data-today='true']:not([data-selected='true'], [data-hovered='true']) {
+      background-color: transparent;
+      color: var(--foreground);
+    }
+
+    &[data-selected='true'] {
+      background-color: var(--accent);
+      color: var(--accent-foreground);
+    }
+
+    &[data-disabled='true']:not([data-outside-month='true']),
+    &[data-unavailable='true'] {
+      opacity: 0.3;
+      text-decoration: none;
+    }
+
+    &[data-outside-month='true'] {
+      visibility: hidden;
+    }
+  }
+
+  .calendar__cell--today {
+    border: 1px solid var(--field-border);
+  }
+
+  /* ------------------------------------------------------------------ Avatar */
+  .avatar {
+    --avatar-size: 3rem;
+    --avatar-radius: 9999px;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+  }
+
+  .avatar--lg {
+    --avatar-size: 4rem;
+  }
+
+  .avatar .avatar__fallback {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .avatar--lg .avatar__fallback {
+    font-size: var(--text-lg);
+  }
+
+  /* ------------------------------------------------------------------ Switch */
+  .switch__control {
+    width: --spacing(12);
+    height: --spacing(6);
+    border: 1px solid var(--field-border);
+    border-radius: 9999px;
+  }
+
+  .switch__thumb {
+    --switch-thumb-offset: calc(100% - 1.75rem - 1px);
+    margin-inline-start: 1px;
+    width: --spacing(7);
+    height: --spacing(5);
+    border-radius: 9999px;
+  }
+}

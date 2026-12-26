@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<rect width="960" height="640" fill="var(--illustration-ink)"/>
+<defs>
+<clipPath id="p">
+<rect x="400" y="120" width="170" height="400"/>
+</clipPath>
+</defs>
+<rect x="0" y="0" width="960" height="640" fill="var(--illustration-shadow)"/>
+<rect x="400" y="120" width="170" height="400" fill="var(--illustration-light)"/>
+<g clip-path="url(#p)">
+<path d="M380 60 L590 -90 v62 L380 122 Z" fill="var(--accent)"/>
+<path d="M380 138 L590 -12 v26 L380 164 Z" fill="var(--illustration-ink)"/>
+<path d="M380 200 L590 50 v62 L380 262 Z" fill="var(--accent)"/>
+<path d="M380 278 L590 128 v26 L380 304 Z" fill="var(--illustration-ink)"/>
+<path d="M380 340 L590 190 v62 L380 402 Z" fill="var(--accent)"/>
+<path d="M380 418 L590 268 v26 L380 444 Z" fill="var(--illustration-ink)"/>
+<path d="M380 480 L590 330 v62 L380 542 Z" fill="var(--accent)"/>
+<path d="M380 558 L590 408 v26 L380 584 Z" fill="var(--illustration-ink)"/>
+<path d="M380 620 L590 470 v62 L380 682 Z" fill="var(--accent)"/>
+<path d="M380 698 L590 548 v26 L380 724 Z" fill="var(--illustration-ink)"/>
+</g>
+<rect x="376" y="84" width="218" height="46" rx="14" fill="var(--illustration-ink)"/>
+<circle cx="485" cy="58" r="44" fill="var(--illustration-light)"/>
+<rect x="376" y="510" width="218" height="46" rx="14" fill="var(--illustration-ink)"/>
+<rect x="430" y="556" width="110" height="90" fill="var(--illustration-ink)"/>
+</svg>

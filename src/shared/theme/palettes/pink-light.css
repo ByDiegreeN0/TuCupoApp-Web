@@ -1,0 +1,58 @@
+/*
+ * PINK, light. Example of a palette with a light background.
+ *
+ * For a new brand, copy this file under another name, change the colors and
+ * run: npm run brand <name>
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* 1. BRAND. Changing these is often enough. */
+    --accent: #db2777; /* PRIMARY: buttons, active tab, next appointment card */
+    --accent-foreground: #ffffff; /* text and icons on the primary */
+    --default: #f6dfe9; /* SECONDARY: less important buttons */
+    --default-foreground: var(--foreground);
+
+    /* 2. BACKGROUNDS, from back to front. */
+    --background: #fdf5f8;
+    --surface: #ffffff; /* cards and bottom bar */
+    --surface-foreground: var(--foreground);
+    --surface-secondary: #f9e8ef; /* unselected options, card inside a card */
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: #f4dbe5; /* photos not loaded yet, round buttons */
+    --surface-tertiary-foreground: var(--foreground);
+    --overlay: #ffffff; /* dialogs and toasts */
+    --overlay-foreground: var(--foreground);
+    --backdrop: rgba(42, 20, 30, 0.45); /* what dims the screen behind a dialog */
+
+    /* 3. TEXT AND LINES. */
+    --foreground: #2a1720;
+    --muted: #775b67; /* supporting text */
+    --border: #efd8e2;
+    --separator: #efd8e2;
+
+    /* 4. FORM FIELDS. */
+    --field-background: #ffffff;
+    --field-foreground: var(--foreground);
+    --field-placeholder: #836873;
+    --field-border: #a68594;
+    --segment: #ffffff;
+    --segment-foreground: var(--foreground);
+
+    /* 5. STATUSES. They carry meaning: green, yellow and red must stay recognizable. */
+    --success: #117a48; /* completed */
+    --success-foreground: #ffffff;
+    --warning: #8f5400; /* pending */
+    --warning-foreground: #ffffff;
+    --danger: #a63310; /* errors and cancel; must not be confused with the primary */
+    --danger-foreground: #ffffff;
+
+    /* 6. DRAWINGS: logo and service illustrations. */
+    --illustration-shadow: #9d174d; /* the primary, darker */
+    --illustration-light: #f8c4d9; /* stands out from the light background */
+    --illustration-gray: #d8b4c4;
+    --illustration-ink: #3a1c2a;
+    --illustration-ink-soft: #542a3e;
+  }
+}

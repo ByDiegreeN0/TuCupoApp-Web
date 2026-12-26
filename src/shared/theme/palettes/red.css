@@ -1,0 +1,58 @@
+/*
+ * RED, dark. The original brand of the app.
+ *
+ * For a new brand, copy this file under another name, change the colors and
+ * run: npm run brand <name>
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* 1. BRAND. Changing these is often enough. */
+    --accent: #d9202b; /* PRIMARY: buttons, active tab, next appointment card */
+    --accent-foreground: #ffffff; /* text and icons on the primary */
+    --default: #2e2626; /* SECONDARY: less important buttons */
+    --default-foreground: var(--foreground);
+
+    /* 2. BACKGROUNDS, from back to front. */
+    --background: #0b0909;
+    --surface: #181414; /* cards and bottom bar */
+    --surface-foreground: var(--foreground);
+    --surface-secondary: #231d1d; /* unselected options, card inside a card */
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: #2e2626; /* photos not loaded yet, round buttons */
+    --surface-tertiary-foreground: var(--foreground);
+    --overlay: #1f1919; /* dialogs and toasts */
+    --overlay-foreground: var(--foreground);
+    --backdrop: rgba(0, 0, 0, 0.7); /* what dims the screen behind a dialog */
+
+    /* 3. TEXT AND LINES. */
+    --foreground: #f7f2f0;
+    --muted: #b0a3a0; /* supporting text */
+    --border: #352c2c;
+    --separator: #352c2c;
+
+    /* 4. FORM FIELDS. */
+    --field-background: #181414;
+    --field-foreground: var(--foreground);
+    --field-placeholder: #94878a;
+    --field-border: #6b5d5d;
+    --segment: #3a3030;
+    --segment-foreground: var(--foreground);
+
+    /* 5. STATUSES. They carry meaning: green, yellow and red must stay recognizable. */
+    --success: #4cc38a; /* completed */
+    --success-foreground: #06170f;
+    --warning: #f2b04a; /* pending */
+    --warning-foreground: #1d1202;
+    --danger: #ff7b72; /* errors and cancel; must not be confused with the primary */
+    --danger-foreground: #210504;
+
+    /* 6. DRAWINGS: logo and service illustrations. */
+    --illustration-shadow: #8f121b; /* the primary, darker */
+    --illustration-light: #f3e7dd;
+    --illustration-gray: #b9aaa2;
+    --illustration-ink: #1c1515;
+    --illustration-ink-soft: #2b2020;
+  }
+}

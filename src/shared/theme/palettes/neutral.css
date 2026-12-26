@@ -1,0 +1,56 @@
+/*
+ * NEUTRAL, light. How the app looks before knowing the business: icon, splash screen
+ * and first sign-in. Then the colors of the business replace it (see ../palette.ts).
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* 1. BRAND. Changing these is often enough. */
+    --accent: #334155; /* PRIMARY: buttons, active tab, next appointment card */
+    --accent-foreground: #ffffff; /* text and icons on the primary */
+    --default: #dfe9f6; /* SECONDARY: less important buttons */
+    --default-foreground: var(--foreground);
+
+    /* 2. BACKGROUNDS, from back to front. */
+    --background: #f5f8fd;
+    --surface: #ffffff; /* cards and bottom bar */
+    --surface-foreground: var(--foreground);
+    --surface-secondary: #e8eff9; /* unselected options, card inside a card */
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: #dbe5f4; /* photos not loaded yet, round buttons */
+    --surface-tertiary-foreground: var(--foreground);
+    --overlay: #ffffff; /* dialogs and toasts */
+    --overlay-foreground: var(--foreground);
+    --backdrop: rgba(20, 20, 20, 0.45); /* what dims the screen behind a dialog */
+
+    /* 3. TEXT AND LINES. */
+    --foreground: #171f2a;
+    --muted: #575f6b; /* supporting text */
+    --border: #d8e1ef;
+    --separator: #d8e1ef;
+
+    /* 4. FORM FIELDS. */
+    --field-background: #ffffff;
+    --field-foreground: var(--foreground);
+    --field-placeholder: #606873;
+    --field-border: #748092;
+    --segment: #ffffff;
+    --segment-foreground: var(--foreground);
+
+    /* 5. STATUSES. They carry meaning: green, yellow and red must stay recognizable. */
+    --success: #117a48; /* completed */
+    --success-foreground: #ffffff;
+    --warning: #8f5400; /* pending */
+    --warning-foreground: #ffffff;
+    --danger: #a63310; /* errors and cancel; must not be confused with the primary */
+    --danger-foreground: #ffffff;
+
+    /* 6. DRAWINGS: logo and service illustrations. */
+    --illustration-shadow: #1e293b; /* the primary, darker */
+    --illustration-light: #c3d1e6; /* stands out from the light background */
+    --illustration-gray: #a3b1c6;
+    --illustration-ink: #171f2a;
+    --illustration-ink-soft: #2b3648;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<rect width="960" height="640" fill="var(--illustration-ink-soft)"/>
+<path d="M130 250 Q420 20 800 190 L838 262 Q470 130 150 312 Z" fill="var(--illustration-light)"/>
+<path d="M210 440 Q480 230 770 430 Q500 600 210 440 Z" fill="var(--illustration-light)"/>
+<circle cx="492" cy="424" r="86" fill="var(--accent)"/>
+<circle cx="492" cy="424" r="40" fill="var(--illustration-ink)"/>
+<circle cx="522" cy="396" r="15" fill="var(--illustration-light)"/>
+</svg>

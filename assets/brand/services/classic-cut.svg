@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<rect width="960" height="640" fill="var(--illustration-ink)"/>
+<circle cx="640" cy="330" r="250" fill="var(--accent)"/>
+<g transform="translate(120 470) rotate(-14) scale(1.05)">
+<rect x="-14" y="-52" width="590" height="66" rx="16" fill="var(--illustration-ink-soft)"/>
+<rect x="0" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="22" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="44" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="66" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="88" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="110" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="132" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="154" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="176" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="198" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="220" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="242" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="264" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="286" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="308" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="330" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="352" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="374" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="396" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="418" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="440" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="462" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="484" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="506" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="528" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+<rect x="550" y="0" width="11" height="118" rx="5" fill="var(--illustration-ink-soft)"/>
+</g>
+<g transform="translate(560 330) rotate(58) scale(1.0)">
+<g transform="rotate(16)">
+<path d="M-14 40 L-10 -330 Q0 -350 12 -326 L16 40 Z" fill="var(--illustration-light)"/>
+<path d="M0 30 L-30 130" stroke="var(--illustration-light)" stroke-width="26"/>
+<ellipse cx="-52" cy="196" rx="56" ry="72" fill="none" stroke="var(--illustration-light)" stroke-width="30" transform="rotate(14 -52 196)"/>
+</g>
+<g transform="rotate(-16)">
+<path d="M14 40 L10 -330 Q0 -350 -12 -326 L-16 40 Z" fill="var(--illustration-gray)"/>
+<path d="M0 30 L30 130" stroke="var(--illustration-gray)" stroke-width="26"/>
+<ellipse cx="52" cy="196" rx="56" ry="72" fill="none" stroke="var(--illustration-light)" stroke-width="30" transform="rotate(-14 52 196)"/>
+</g>
+<circle r="15" cy="6" fill="var(--illustration-ink)"/>
+</g>
+</svg>

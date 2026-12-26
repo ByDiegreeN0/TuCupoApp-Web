@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<rect width="960" height="640" fill="var(--accent)"/>
+<rect y="520" width="960" height="120" fill="var(--illustration-shadow)"/>
+<rect x="330" y="120" width="96" height="270" rx="44" fill="var(--illustration-ink)"/>
+<rect x="346" y="60" width="64" height="70" rx="24" fill="var(--illustration-ink)"/>
+<rect x="330" y="330" width="330" height="92" rx="40" fill="var(--illustration-ink)"/>
+<rect x="420" y="240" width="220" height="38" rx="19" fill="var(--illustration-light)"/>
+<rect x="560" y="270" width="26" height="70" fill="var(--illustration-light)"/>
+<rect x="472" y="420" width="46" height="110" fill="var(--illustration-light)"/>
+<rect x="386" y="520" width="218" height="40" rx="20" fill="var(--illustration-light)"/>
+<path d="M640 380 l96 96 h70 v32 h-90 l-110 -96 Z" fill="var(--illustration-light)"/>
+<circle cx="770" cy="180" r="60" fill="var(--illustration-light)"/>
+<path d="M770 240 q-14 60 10 120" stroke="var(--illustration-light)" stroke-width="6" fill="none"/>
+<circle cx="672" cy="130" r="44" fill="var(--illustration-ink)"/>
+<path d="M672 174 q20 80 96 130" stroke="var(--illustration-ink)" stroke-width="6" fill="none"/>
+</svg>

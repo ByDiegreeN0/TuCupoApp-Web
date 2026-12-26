@@ -1,0 +1,169 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow-condensed/600.css';
+
+/* Includes Tailwind. */
+@import '@heroui/styles';
+
+/* ACTIVE PALETTE. Do not change it by hand: npm run brand <name> also updates icons and index.html. */
+@import './shared/theme/palettes/neutral.css';
+
+/* The sizes of the mobile app, on top of the library's own. */
+@import './shared/theme/components.css';
+
+/*
+ * Typography and rounding, shared by every palette.
+ * Colors live in shared/theme/palettes/.
+ */
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Condensed: times, dates, figures and titles. It exists in a single weight. */
+@utility font-figure {
+  font-family: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+  font-weight: 600;
+}
+
+/* The phone's edge, when there is one, plus the usual margin. */
+@utility pb-edge {
+  padding-bottom: calc(env(safe-area-inset-bottom) + --spacing(3));
+}
+
+/*
+ * Column of a screen's content, centered when there is more room than on a phone.
+ * --page is its width: enough to read and fill in forms comfortably.
+ */
+@utility page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--page);
+  padding-inline: max(--spacing(5), env(safe-area-inset-left))
+    max(--spacing(5), env(safe-area-inset-right));
+}
+
+/* A row that scrolls sideways. The padding leaves room for the focus ring, which would be cut off. */
+@utility scroll-row {
+  margin-block: --spacing(-1.5);
+  padding-block: --spacing(1.5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/*
+ * Very little height: a phone on its side, or the page enlarged to 400 %.
+ * There the bars stop being fixed, since they would cover almost everything.
+ */
+@custom-variant short (@media (max-height: 26rem));
+
+@layer base {
+  :root {
+    --page: 44rem;
+    --page-wide: 72rem;
+    /* Height of the bottom tab bar. The navigation sets it when it is there. */
+    --tab-bar: 0px;
+    --radius: 0.625rem;
+    --field-radius: calc(var(--radius) * 1.75);
+    --field-border-width: 1.5px;
+    --skeleton-animation: pulse;
+  }
+
+  html {
+    background-color: var(--background);
+    /* What the fixed bars cover: a focused control never stays under them. */
+    scroll-padding-block: 5rem 9rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--foreground);
+    background-color: var(--background);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Anything interactive without its own ring. Never shown on mouse clicks. */
+  :where(a, button, input, [tabindex='0']):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Receives focus only when a screen opens, to announce it: it is not a control. */
+  :where([tabindex='-1']):focus {
+    outline: none;
+  }
+}
+
+/* Entrance of list items and sections. `--index` staggers them. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@utility animate-enter {
+  animation: enter 250ms ease-out backwards;
+  animation-delay: calc(min(var(--index, 0), 6) * 40ms);
+}
+
+/* The icons of an empty state. Even swings, to end where it started. */
+@keyframes float {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@utility animate-float {
+  animation: float 1s ease-in-out 4 alternate;
+}
+
+/* The check mark of a finished booking. */
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@utility animate-zoom {
+  animation: zoom 300ms ease-out backwards;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility animate-fade {
+  animation: fade 300ms ease-out backwards;
+}
+
+/* A booking step that comes from the right. */
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@utility animate-step {
+  animation: step 250ms ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

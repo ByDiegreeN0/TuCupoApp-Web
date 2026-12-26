@@ -1,0 +1,58 @@
+/*
+ * PINK, dark. Example of another brand with the same design.
+ *
+ * For a new brand, copy this file under another name, change the colors and
+ * run: npm run brand <name>
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* 1. BRAND. Changing these is often enough. */
+    --accent: #db2777; /* PRIMARY: buttons, active tab, next appointment card */
+    --accent-foreground: #ffffff; /* text and icons on the primary */
+    --default: #30262b; /* SECONDARY: less important buttons */
+    --default-foreground: var(--foreground);
+
+    /* 2. BACKGROUNDS, from back to front. */
+    --background: #0c090b;
+    --surface: #191417; /* cards and bottom bar */
+    --surface-foreground: var(--foreground);
+    --surface-secondary: #251d21; /* unselected options, card inside a card */
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: #30262b; /* photos not loaded yet, round buttons */
+    --surface-tertiary-foreground: var(--foreground);
+    --overlay: #20191d; /* dialogs and toasts */
+    --overlay-foreground: var(--foreground);
+    --backdrop: rgba(0, 0, 0, 0.7); /* what dims the screen behind a dialog */
+
+    /* 3. TEXT AND LINES. */
+    --foreground: #f8f1f4;
+    --muted: #b3a2aa; /* supporting text */
+    --border: #372c32;
+    --separator: #372c32;
+
+    /* 4. FORM FIELDS. */
+    --field-background: #191417;
+    --field-foreground: var(--foreground);
+    --field-placeholder: #97868e;
+    --field-border: #6e5d66;
+    --segment: #3c3037;
+    --segment-foreground: var(--foreground);
+
+    /* 5. STATUSES. They carry meaning: green, yellow and red must stay recognizable. */
+    --success: #4cc38a; /* completed */
+    --success-foreground: #06170f;
+    --warning: #f2b04a; /* pending */
+    --warning-foreground: #1d1202;
+    --danger: #ff8f66; /* errors and cancel; must not be confused with the primary */
+    --danger-foreground: #230a02;
+
+    /* 6. DRAWINGS: logo and service illustrations. */
+    --illustration-shadow: #8c1449; /* the primary, darker */
+    --illustration-light: #fbe6ee;
+    --illustration-gray: #bfa9b3;
+    --illustration-ink: #1d151a;
+    --illustration-ink-soft: #2d2027;
+  }
+}
