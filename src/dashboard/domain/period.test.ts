@@ -4,6 +4,7 @@ import {
   fillSeries,
   periodQuery,
   containsToday,
+  followToday,
   axisLabel,
   pointLabel,
   shiftPeriod,
@@ -67,6 +68,30 @@ it('knows whether the period includes today', () => {
   expect(containsToday({ type: 'MONTH', anchor: '2026-12-01' }, now)).toBe(true);
   expect(containsToday({ type: 'MONTH', anchor: '2027-01-01' }, now)).toBe(false);
   expect(containsToday({ type: 'YEAR', anchor: '2026-01-01' }, now)).toBe(true);
+});
+
+describe('followToday, when the day changes with the dashboard open', () => {
+  const before = '2026-12-31';
+  const today = '2027-01-01';
+
+  it('whoever was looking at the present keeps looking at it', () => {
+    expect(followToday({ type: 'DAY', anchor: before }, before, today).anchor).toBe(today);
+    expect(followToday({ type: 'MONTH', anchor: '2026-12-01' }, before, today)).toEqual({
+      type: 'MONTH',
+      anchor: today,
+    });
+    expect(followToday({ type: 'YEAR', anchor: '2026-01-01' }, before, today).anchor).toBe(today);
+  });
+
+  it('any other period stays where the person left it', () => {
+    const yesterday = { type: 'DAY', anchor: '2026-12-30' } as const;
+    expect(followToday(yesterday, before, today)).toBe(yesterday);
+  });
+
+  it('nothing changes while the period still includes today', () => {
+    const month = { type: 'MONTH', anchor: '2026-12-05' } as const;
+    expect(followToday(month, '2026-12-30', '2026-12-31')).toBe(month);
+  });
 });
 
 it('names every chart point in full', () => {

@@ -54,10 +54,19 @@ export function periodTitle({ type, anchor }: Period, now: Date): string {
   return formatMonth(anchor);
 }
 
-export function containsToday(period: Period, now: Date): boolean {
+function includes(period: Period, day: DayKey): boolean {
   const [from, to] = bounds(period);
-  const today = toDayKey(now);
-  return from <= today && today < to;
+  return from <= day && day < to;
+}
+
+export function containsToday(period: Period, now: Date): boolean {
+  return includes(period, toDayKey(now));
+}
+
+/** When the day changes, whoever was looking at the present keeps looking at the present. */
+export function followToday(period: Period, previousDay: DayKey, today: DayKey): Period {
+  const leftBehind = includes(period, previousDay) && !includes(period, today);
+  return leftBehind ? { ...period, anchor: today } : period;
 }
 
 const twoDigits = (value: number) => String(value).padStart(2, '0');

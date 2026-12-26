@@ -2,7 +2,8 @@ import { routes } from '@/shared/navigation/routes';
 import { texts } from '@/shared/texts/es';
 import { AppLink } from '@/shared/ui/AppLink';
 import { AppText } from '@/shared/ui/AppText';
-import { formatDuration, formatRelativeDay, toDayKey } from '@/shared/utils/dates';
+import { useRelativeDay } from '@/shared/ui/useToday';
+import { formatDuration } from '@/shared/utils/dates';
 
 import type { AppointmentWithDetails } from '../domain/appointment';
 import { BigTime } from './BigTime';
@@ -10,7 +11,7 @@ import { BigTime } from './BigTime';
 /** The client's next appointment: the first thing people look for when opening the app. */
 export function NextAppointmentCard({ appointment }: { appointment: AppointmentWithDetails }) {
   const { id, start, service, duration } = appointment;
-  const day = formatRelativeDay(toDayKey(start), new Date());
+  const day = useRelativeDay(start);
   const { next } = texts.appointments.home;
 
   return (

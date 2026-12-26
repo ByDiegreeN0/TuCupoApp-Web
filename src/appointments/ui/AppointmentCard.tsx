@@ -3,7 +3,7 @@ import { routes } from '@/shared/navigation/routes';
 import { AppLink } from '@/shared/ui/AppLink';
 import { AppText } from '@/shared/ui/AppText';
 import { CARD_LINK } from '@/shared/ui/cardLink';
-import { formatRelativeDay, toDayKey } from '@/shared/utils/dates';
+import { useRelativeDay } from '@/shared/ui/useToday';
 
 import type { AppointmentWithDetails } from '../domain/appointment';
 import { BigTime } from './BigTime';
@@ -20,7 +20,7 @@ interface Props {
 /** Appointment in a list. Opens the detail. */
 export function AppointmentCard({ appointment, showClient = false, hideDay = false }: Props) {
   const { id, start, service, client, status } = appointment;
-  const day = formatRelativeDay(toDayKey(start), new Date());
+  const day = useRelativeDay(start);
   const title = showClient ? client.name : service.name;
   const details = [showClient && service.name, !hideDay && day].filter(Boolean);
 

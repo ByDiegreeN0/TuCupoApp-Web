@@ -64,6 +64,7 @@ En las capturas, los números y las horas no coinciden siempre: los datos simula
 - Tipos, lint, pruebas y compilación de producción.
 - En Chrome, con los cuatro usuarios de prueba, en 360, 768 y 1440 px y sin errores en la consola.
 - Reservar usando solo el teclado.
+- Con el backend real, en Chrome, Firefox y WebKit: dos personas en dos pestañas no mezclan sus datos, y el panel abierto de un día para otro pasa solo al día nuevo.
 - Contraste mínimo de 4,5 y demás reglas WCAG 2.2 AA con axe, en la barbería (oscura), el spa (claro) y la paleta neutra.
 - Texto al 200 % en teléfono y página al 200 % en tableta y escritorio.
 - La imagen de Docker, sin permisos de administrador y con la política de seguridad activa.

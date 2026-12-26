@@ -22,6 +22,33 @@ afterEach(async () => {
   queryClient.clear();
 });
 
+describe('dashboard left open until the next day', () => {
+  const openLateAtNight = async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-12-30T23:58:00-05:00'));
+    await openRoute('/dashboard');
+    await screen.findByText(dashboard.chart.DAY);
+  };
+  const midnightPasses = () => act(() => vi.advanceTimersByTimeAsync(5 * 60_000));
+
+  it('«Hoy» becomes the new day', async () => {
+    await openLateAtNight();
+    await midnightPasses();
+    expect(screen.getByText('Hoy')).toBeInTheDocument();
+    await press(dashboard.previous);
+    expect(await screen.findByText('Ayer')).toBeInTheDocument();
+  });
+
+  it('another day that the person chose stays, with its right name', async () => {
+    await openLateAtNight();
+    await press(dashboard.next);
+    await midnightPasses();
+    expect(await screen.findByText('Hoy')).toBeInTheDocument();
+    await press(dashboard.previous);
+    expect(await screen.findByText('Ayer')).toBeInTheDocument();
+  });
+});
+
 describe('dashboard', () => {
   it('switches between day, month and year and moves between periods', async () => {
     await openRoute('/dashboard');

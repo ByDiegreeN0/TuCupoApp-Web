@@ -18,8 +18,9 @@ import { PersonAvatar } from '@/shared/ui/PersonAvatar';
 import { QueryState } from '@/shared/ui/QueryState';
 import { Screen } from '@/shared/ui/Screen';
 import { DetailSkeleton } from '@/shared/ui/Skeletons';
+import { useRelativeDay } from '@/shared/ui/useToday';
 import { formatCOP } from '@/shared/utils/currency';
-import { formatDuration, formatRelativeDay, toDayKey } from '@/shared/utils/dates';
+import { formatDuration } from '@/shared/utils/dates';
 
 import { useAppointment } from '../application/queries';
 import type { AppointmentWithDetails } from '../domain/appointment';
@@ -51,12 +52,13 @@ export function AppointmentDetailScreen() {
 
 function ContentBlock({ appointment }: { appointment: AppointmentWithDetails }) {
   const { start, status, service, duration, price, description, cancellationReason } = appointment;
+  const day = useRelativeDay(start);
   return (
     <div className="page flex flex-col gap-3 pt-5 pb-10">
       <FadeInView>
         <StatusLabel status={status} />
         <AppText variant="figure" className="mt-2">
-          {formatRelativeDay(toDayKey(start), new Date())}
+          {day}
         </AppText>
         <BigTime start={start} size="detail" />
       </FadeInView>

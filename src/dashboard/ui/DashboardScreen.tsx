@@ -12,9 +12,10 @@ import { PaginatedList } from '@/shared/ui/PaginatedList';
 import { QueryState } from '@/shared/ui/QueryState';
 import { Screen } from '@/shared/ui/Screen';
 import { Bone } from '@/shared/ui/Skeletons';
+import { useToday } from '@/shared/ui/useToday';
 
 import { useSummary } from '../application/useSummary';
-import { currentPeriod, periodQuery } from '../domain/period';
+import { currentPeriod, followToday, periodQuery } from '../domain/period';
 import type { Period } from '../domain/summary';
 import { PeriodPicker } from './PeriodPicker';
 import { PeriodTotals } from './PeriodTotals';
@@ -28,6 +29,12 @@ const t = texts.dashboard;
 
 export function DashboardScreen() {
   const [period, setPeriod] = useState<Period>(() => currentPeriod('DAY', new Date()));
+  const today = useToday();
+  const [lastDay, setLastDay] = useState(today);
+  if (today !== lastDay) {
+    setLastDay(today);
+    setPeriod(followToday(period, lastDay, today));
+  }
   const query = useMemo(() => periodQuery(period), [period]);
   const { from, to } = query;
   const isDay = period.type === 'DAY';
